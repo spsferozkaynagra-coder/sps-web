@@ -1,0 +1,17 @@
+name = "sps-edge-worker"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+
+[vars]
+OFFICIAL_VERIFY_ORIGIN = "https://www.supremepublicschool.online"
+ALLOWED_ORIGINS = "https://www.supremepublicschool.online,http://localhost:5173,http://localhost:3000"
+FIREBASE_PROJECT_ID = "sps-ferozkaynagra"
+# Empty string uses the Firestore "(default)" database
+FIREBASE_DATABASE_ID = ""
+
+# Required secrets (set via `npx wrangler secret put <NAME>`, NEVER commit values):
+# - ID_CARD_SECRET               (random 64-hex string for HMAC-SHA256 QR signatures)
+# - CLOUDINARY_CLOUD_NAME
+# - CLOUDINARY_API_KEY
+# - CLOUDINARY_API_SECRET
+# - FIREBASE_SERVICE_ACCOUNT_JSON (Firebase Admin service account JSON string)

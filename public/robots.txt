@@ -1,0 +1,35 @@
+# =========================================================
+# Supreme Public School Official Robots.txt
+# Domain: https://www.supremepublicschool.online
+# Location: Freoz Kay Nagra, Tehsil Pasrur, District Sialkot
+# =========================================================
+
+User-agent: *
+Allow: /
+Allow: /about
+Allow: /contact
+Allow: /admissions
+Allow: /academics
+Allow: /portal
+Allow: /logo.jpg
+Allow: /manifest.json
+
+# Disallow private internal server API endpoints
+Disallow: /api/
+Disallow: /*?*print=
+
+# Major Search Engine Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Sitemap Directive for Google Search Console
+Sitemap: https://www.supremepublicschool.online/sitemap.xml

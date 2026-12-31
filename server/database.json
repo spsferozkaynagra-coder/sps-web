@@ -1,0 +1,1239 @@
+{
+  "schools": [
+    {
+      "id": "sch-01",
+      "name": "Supreme Public School",
+      "logo": "/logo.jpg",
+      "regNumber": "SPS-REG-2018-7821",
+      "address": "Freoz Kay Nagra, Tehsil Pasrur, District Sialkot, Punjab, Pakistan",
+      "contactNumber": "03471718129",
+      "email": "sps.ferozkaynagra@gmail.com",
+      "website": "https://supremepublicschool.edu.pk",
+      "principalName": "Prof. Dr. Haris Mahmood",
+      "principalPhoto": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=300&auto=format&fit=crop&q=80",
+      "currentAcademicSessionId": "ses-2025-26",
+      "status": "active",
+      "description": "Supreme Public School, Feroz Kay Nagra, Tehsil Pasrur, District Sialkot. Inspiring Minds. Shaping Futures.",
+      "timing": "07:45 AM – 01:45 PM",
+      "workingDays": "Monday – Saturday",
+      "themeColor": "#059669",
+      "motto": "Inspiring Minds. Shaping Futures.",
+      "phone": "03471718129",
+      "code": "SPS-REG-2018-7821",
+      "principalSignature": ""
+    }
+  ],
+  "academicSessions": [
+    {
+      "id": "ses-2024-25",
+      "schoolId": "sch-01",
+      "name": "2024–2025",
+      "startDate": "2024-04-01",
+      "endDate": "2025-03-31",
+      "isCurrent": false,
+      "status": "archived"
+    },
+    {
+      "id": "ses-2025-26",
+      "schoolId": "sch-01",
+      "name": "2025–2026",
+      "startDate": "2025-04-01",
+      "endDate": "2026-03-31",
+      "isCurrent": true,
+      "status": "active"
+    },
+    {
+      "id": "ses-2026-27",
+      "schoolId": "sch-01",
+      "name": "2026–2027",
+      "startDate": "2026-04-01",
+      "endDate": "2027-03-31",
+      "isCurrent": false,
+      "status": "upcoming"
+    }
+  ],
+  "classes": [
+    {
+      "id": "cls-playgroup",
+      "name": "Playgroup",
+      "gradeLevel": 0,
+      "schoolId": "sch-01",
+      "description": "Early Childhood Education"
+    },
+    {
+      "id": "cls-nursery",
+      "name": "Nursery",
+      "gradeLevel": 0,
+      "schoolId": "sch-01",
+      "description": "Pre-Primary Foundation"
+    },
+    {
+      "id": "cls-prep",
+      "name": "Prep / Kindergarten",
+      "gradeLevel": 0,
+      "schoolId": "sch-01",
+      "description": "Kindergarten Preparation"
+    },
+    {
+      "id": "cls-01",
+      "name": "Class 1",
+      "gradeLevel": 1,
+      "schoolId": "sch-01",
+      "description": "Primary Grade 1"
+    },
+    {
+      "id": "cls-02",
+      "name": "Class 2",
+      "gradeLevel": 2,
+      "schoolId": "sch-01",
+      "description": "Primary Grade 2"
+    },
+    {
+      "id": "cls-03",
+      "name": "Class 3",
+      "gradeLevel": 3,
+      "schoolId": "sch-01",
+      "description": "Primary Grade 3"
+    },
+    {
+      "id": "cls-04",
+      "name": "Class 4",
+      "gradeLevel": 4,
+      "schoolId": "sch-01",
+      "description": "Primary Grade 4"
+    },
+    {
+      "id": "cls-05",
+      "name": "Class 5",
+      "gradeLevel": 5,
+      "schoolId": "sch-01",
+      "description": "Primary Grade 5 Board"
+    },
+    {
+      "id": "cls-06",
+      "name": "Class 6",
+      "gradeLevel": 6,
+      "schoolId": "sch-01",
+      "description": "Middle Grade 6"
+    },
+    {
+      "id": "cls-07",
+      "name": "Class 7",
+      "gradeLevel": 7,
+      "schoolId": "sch-01",
+      "description": "Middle Grade 7"
+    },
+    {
+      "id": "cls-08",
+      "name": "Class 8",
+      "gradeLevel": 8,
+      "schoolId": "sch-01",
+      "classTeacherId": "tch-03",
+      "description": "Middle Grade 8 Board"
+    },
+    {
+      "id": "cls-09",
+      "name": "Class 9",
+      "gradeLevel": 9,
+      "schoolId": "sch-01",
+      "classTeacherId": "tch-01",
+      "description": "Matric Part-I (Science & Arts)"
+    },
+    {
+      "id": "cls-10",
+      "name": "Class 10",
+      "gradeLevel": 10,
+      "schoolId": "sch-01",
+      "classTeacherId": "tch-02",
+      "description": "Matric Part-II (Science & Arts)"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-09-a",
+      "classId": "cls-09",
+      "name": "Section A (Science)",
+      "maxCapacity": 40,
+      "roomNumber": "Room 201"
+    },
+    {
+      "id": "sec-09-b",
+      "classId": "cls-09",
+      "name": "Section B (Arts/Bio)",
+      "maxCapacity": 40,
+      "roomNumber": "Room 202"
+    },
+    {
+      "id": "sec-10-a",
+      "classId": "cls-10",
+      "name": "Section A (Science)",
+      "maxCapacity": 40,
+      "roomNumber": "Room 203"
+    },
+    {
+      "id": "sec-10-b",
+      "classId": "cls-10",
+      "name": "Section B (Computer)",
+      "maxCapacity": 40,
+      "roomNumber": "Room 204"
+    },
+    {
+      "id": "sec-08-a",
+      "classId": "cls-08",
+      "name": "Section A",
+      "maxCapacity": 40,
+      "roomNumber": "Room 105"
+    },
+    {
+      "id": "sec-07-a",
+      "classId": "cls-07",
+      "name": "Section A",
+      "maxCapacity": 40,
+      "roomNumber": "Room 104"
+    },
+    {
+      "id": "sec-06-a",
+      "classId": "cls-06",
+      "name": "Section A",
+      "maxCapacity": 40,
+      "roomNumber": "Room 103"
+    },
+    {
+      "id": "sec-05-a",
+      "classId": "cls-05",
+      "name": "Section A",
+      "maxCapacity": 35,
+      "roomNumber": "Room 102"
+    },
+    {
+      "id": "sec-01-a",
+      "classId": "cls-01",
+      "name": "Section A",
+      "maxCapacity": 30,
+      "roomNumber": "Room 101"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "sub-eng-9",
+      "classId": "cls-09",
+      "name": "English Compulsory",
+      "code": "ENG-09",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-9",
+      "classId": "cls-09",
+      "name": "Urdu Compulsory",
+      "code": "URD-09",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-9",
+      "classId": "cls-09",
+      "name": "Mathematics",
+      "code": "MTH-09",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-phy-9",
+      "classId": "cls-09",
+      "name": "Physics Theory & Lab",
+      "code": "PHY-09",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-chm-9",
+      "classId": "cls-09",
+      "name": "Chemistry",
+      "code": "CHM-09",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-9",
+      "classId": "cls-09",
+      "name": "Islamiyat Compulsory",
+      "code": "ISL-09",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-pak-9",
+      "classId": "cls-09",
+      "name": "Pakistan Studies",
+      "code": "PAK-09",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-bio-9",
+      "classId": "cls-09",
+      "name": "Biology / Computer Science",
+      "code": "BIO-09",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-tq-9",
+      "classId": "cls-09",
+      "name": "Tarjuma-tul-Quran",
+      "code": "TQ-09",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-10",
+      "classId": "cls-10",
+      "name": "English Compulsory",
+      "code": "ENG-10",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-10",
+      "classId": "cls-10",
+      "name": "Urdu Compulsory",
+      "code": "URD-10",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-10",
+      "classId": "cls-10",
+      "name": "Mathematics",
+      "code": "MTH-10",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-phy-10",
+      "classId": "cls-10",
+      "name": "Physics Theory & Lab",
+      "code": "PHY-10",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-chm-10",
+      "classId": "cls-10",
+      "name": "Chemistry",
+      "code": "CHM-10",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-10",
+      "classId": "cls-10",
+      "name": "Islamiyat Compulsory",
+      "code": "ISL-10",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-pak-10",
+      "classId": "cls-10",
+      "name": "Pakistan Studies",
+      "code": "PAK-10",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-bio-10",
+      "classId": "cls-10",
+      "name": "Biology / Computer Science",
+      "code": "BIO-10",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-tq-10",
+      "classId": "cls-10",
+      "name": "Tarjuma-tul-Quran",
+      "code": "TQ-10",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-8",
+      "classId": "cls-08",
+      "name": "English",
+      "code": "ENG-08",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-8",
+      "classId": "cls-08",
+      "name": "Urdu",
+      "code": "URD-08",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-8",
+      "classId": "cls-08",
+      "name": "Mathematics",
+      "code": "MTH-08",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-8",
+      "classId": "cls-08",
+      "name": "General Science",
+      "code": "SCI-08",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-8",
+      "classId": "cls-08",
+      "name": "Islamiyat",
+      "code": "ISL-08",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-sst-8",
+      "classId": "cls-08",
+      "name": "History & Geography",
+      "code": "SST-08",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-cmp-8",
+      "classId": "cls-08",
+      "name": "Computer Education",
+      "code": "CMP-08",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-tq-8",
+      "classId": "cls-08",
+      "name": "Tarjuma-tul-Quran",
+      "code": "TQ-08",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-7",
+      "classId": "cls-07",
+      "name": "English",
+      "code": "ENG-07",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-7",
+      "classId": "cls-07",
+      "name": "Urdu",
+      "code": "URD-07",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-7",
+      "classId": "cls-07",
+      "name": "Mathematics",
+      "code": "MTH-07",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-7",
+      "classId": "cls-07",
+      "name": "General Science",
+      "code": "SCI-07",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-7",
+      "classId": "cls-07",
+      "name": "Islamiyat",
+      "code": "ISL-07",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-sst-7",
+      "classId": "cls-07",
+      "name": "Social Studies",
+      "code": "SST-07",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-cmp-7",
+      "classId": "cls-07",
+      "name": "Computer Education",
+      "code": "CMP-07",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-eng-6",
+      "classId": "cls-06",
+      "name": "English",
+      "code": "ENG-06",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-6",
+      "classId": "cls-06",
+      "name": "Urdu",
+      "code": "URD-06",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-6",
+      "classId": "cls-06",
+      "name": "Mathematics",
+      "code": "MTH-06",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-6",
+      "classId": "cls-06",
+      "name": "General Science",
+      "code": "SCI-06",
+      "totalMarks": 100,
+      "passingMarks": 33,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-6",
+      "classId": "cls-06",
+      "name": "Islamiyat",
+      "code": "ISL-06",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-sst-6",
+      "classId": "cls-06",
+      "name": "Social Studies",
+      "code": "SST-06",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-cmp-6",
+      "classId": "cls-06",
+      "name": "Computer Education",
+      "code": "CMP-06",
+      "totalMarks": 50,
+      "passingMarks": 17,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-eng-5",
+      "classId": "cls-05",
+      "name": "English",
+      "code": "ENG-05",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-5",
+      "classId": "cls-05",
+      "name": "Urdu",
+      "code": "URD-05",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-5",
+      "classId": "cls-05",
+      "name": "Mathematics",
+      "code": "MTH-05",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-5",
+      "classId": "cls-05",
+      "name": "General Science",
+      "code": "SCI-05",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-5",
+      "classId": "cls-05",
+      "name": "Islamiyat",
+      "code": "ISL-05",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-sst-5",
+      "classId": "cls-05",
+      "name": "Social Studies",
+      "code": "SST-05",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-4",
+      "classId": "cls-04",
+      "name": "English",
+      "code": "ENG-04",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-4",
+      "classId": "cls-04",
+      "name": "Urdu",
+      "code": "URD-04",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-4",
+      "classId": "cls-04",
+      "name": "Mathematics",
+      "code": "MTH-04",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-4",
+      "classId": "cls-04",
+      "name": "General Science",
+      "code": "SCI-04",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-4",
+      "classId": "cls-04",
+      "name": "Islamiyat",
+      "code": "ISL-04",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-3",
+      "classId": "cls-03",
+      "name": "English",
+      "code": "ENG-03",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-3",
+      "classId": "cls-03",
+      "name": "Urdu",
+      "code": "URD-03",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-3",
+      "classId": "cls-03",
+      "name": "Mathematics",
+      "code": "MTH-03",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-3",
+      "classId": "cls-03",
+      "name": "General Science",
+      "code": "SCI-03",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-3",
+      "classId": "cls-03",
+      "name": "Islamiyat",
+      "code": "ISL-03",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-2",
+      "classId": "cls-02",
+      "name": "English",
+      "code": "ENG-02",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-2",
+      "classId": "cls-02",
+      "name": "Urdu",
+      "code": "URD-02",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-2",
+      "classId": "cls-02",
+      "name": "Mathematics",
+      "code": "MTH-02",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-sci-2",
+      "classId": "cls-02",
+      "name": "General Knowledge / Science",
+      "code": "GK-02",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-2",
+      "classId": "cls-02",
+      "name": "Islamiyat & Nazra",
+      "code": "ISL-02",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-1",
+      "classId": "cls-01",
+      "name": "English",
+      "code": "ENG-01",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-urdu-1",
+      "classId": "cls-01",
+      "name": "Urdu",
+      "code": "URD-01",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-1",
+      "classId": "cls-01",
+      "name": "Mathematics",
+      "code": "MTH-01",
+      "totalMarks": 100,
+      "passingMarks": 40,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-gk-1",
+      "classId": "cls-01",
+      "name": "General Knowledge",
+      "code": "GK-01",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-03"
+    },
+    {
+      "id": "sub-isl-1",
+      "classId": "cls-01",
+      "name": "Islamiyat & Nazra",
+      "code": "ISL-01",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-prep",
+      "classId": "cls-prep",
+      "name": "English Alphabet & Phonics",
+      "code": "ENG-PREP",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-urdu-prep",
+      "classId": "cls-prep",
+      "name": "Urdu Huroof-e-Tahajji",
+      "code": "URD-PREP",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-prep",
+      "classId": "cls-prep",
+      "name": "Basic Numbers & Math",
+      "code": "MTH-PREP",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-gk-prep",
+      "classId": "cls-prep",
+      "name": "General Knowledge & Conversation",
+      "code": "GK-PREP",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-isl-prep",
+      "classId": "cls-prep",
+      "name": "Nazra & Islamic Duas",
+      "code": "ISL-PREP",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-nur",
+      "classId": "cls-nursery",
+      "name": "English (Oral & Written)",
+      "code": "ENG-NUR",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-urdu-nur",
+      "classId": "cls-nursery",
+      "name": "Urdu (Oral & Written)",
+      "code": "URD-NUR",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-nur",
+      "classId": "cls-nursery",
+      "name": "Math / Counting",
+      "code": "MTH-NUR",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-gk-nur",
+      "classId": "cls-nursery",
+      "name": "General Knowledge & Rhymes",
+      "code": "GK-NUR",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-eng-pg",
+      "classId": "cls-playgroup",
+      "name": "English Alphabet Recognition & Rhymes",
+      "code": "ENG-PG",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-urdu-pg",
+      "classId": "cls-playgroup",
+      "name": "Urdu Huroof Recognition",
+      "code": "URD-PG",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    },
+    {
+      "id": "sub-mth-pg",
+      "classId": "cls-playgroup",
+      "name": "Number Recognition (1-10)",
+      "code": "MTH-PG",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-01"
+    },
+    {
+      "id": "sub-act-pg",
+      "classId": "cls-playgroup",
+      "name": "Coloring & Activity",
+      "code": "ACT-PG",
+      "totalMarks": 50,
+      "passingMarks": 20,
+      "defaultTeacherId": "tch-02"
+    }
+  ],
+  "teachers": [],
+  "staff": [],
+  "students": [],
+  "users": [
+    {
+      "id": "usr-01",
+      "username": "admin_mirza_arif",
+      "email": "arifmirzaa6@gmail.com",
+      "name": "Mirza Arif (Super Admin)",
+      "role": "admin",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+      "phone": "03456868698",
+      "schoolId": "sch-01",
+      "status": "active",
+      "permissions": [
+        "*"
+      ],
+      "createdAt": "2024-01-01",
+      "password": "MiRz@a4iF",
+      "passwordUpdatedAt": "2026-08-31 09:12 AM"
+    },
+    {
+      "id": "usr-02",
+      "username": "admin_mirza_arif",
+      "email": "admin@supremepublicschool.edu.pk",
+      "name": "Mirza Arif (Super Admin)",
+      "role": "admin",
+      "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=150&auto=format&fit=crop&q=80",
+      "phone": "03456868698",
+      "schoolId": "sch-01",
+      "status": "active",
+      "permissions": [
+        "*"
+      ],
+      "createdAt": "2024-01-10",
+      "password": "MiRz@a4iF",
+      "passwordUpdatedAt": "2026-08-31 09:12 AM"
+    },
+    {
+      "id": "usr-03",
+      "username": "principal",
+      "email": "principal@supremepublicschool.edu.pk",
+      "name": "Prof. Dr. Haris Mahmood",
+      "role": "principal",
+      "avatar": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=150&auto=format&fit=crop&q=80",
+      "phone": "03456868698",
+      "schoolId": "sch-01",
+      "status": "active",
+      "permissions": [
+        "academic_oversight",
+        "approve_admissions",
+        "fee_oversight",
+        "staff_eval",
+        "analytics",
+        "examinations"
+      ],
+      "createdAt": "2024-01-10",
+      "password": "password123",
+      "passwordUpdatedAt": "2026-08-10 02:15 PM"
+    },
+    {
+      "id": "usr-04",
+      "username": "teacher_ali",
+      "email": "muhammad.ali@supremepublicschool.edu.pk",
+      "name": "Sir Muhammad Ali",
+      "role": "teacher",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+      "phone": "03456868698",
+      "schoolId": "sch-01",
+      "linkedEntityId": "tch-01",
+      "status": "active",
+      "permissions": [
+        "mark_attendance",
+        "enter_marks",
+        "view_assigned_students",
+        "upload_progress"
+      ],
+      "createdAt": "2024-02-01",
+      "password": "password123",
+      "passwordUpdatedAt": "2026-08-12 04:45 PM"
+    },
+    {
+      "id": "usr-05",
+      "username": "student_ahmed",
+      "email": "ahmed.khan@student.supremepublicschool.edu.pk",
+      "name": "Ahmed Khan",
+      "role": "student",
+      "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=150&auto=format&fit=crop&q=80",
+      "phone": "03456868698",
+      "schoolId": "sch-01",
+      "linkedEntityId": "stu-01",
+      "status": "active",
+      "permissions": [
+        "view_grades",
+        "view_attendance",
+        "view_fees",
+        "view_timetable"
+      ],
+      "createdAt": "2024-02-10",
+      "password": "password123",
+      "passwordUpdatedAt": "2026-08-14 08:20 AM"
+    },
+    {
+      "id": "usr-06",
+      "username": "staff_asif",
+      "email": "asif.accounts@supremepublicschool.edu.pk",
+      "name": "Rana Muhammad Asif",
+      "role": "staff",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&auto=format&fit=crop&q=80",
+      "phone": "03456868698",
+      "schoolId": "sch-01",
+      "linkedEntityId": "stf-01",
+      "status": "active",
+      "permissions": [
+        "fees_manage",
+        "fee_vouchers",
+        "process_admissions",
+        "view_students",
+        "manage_documents"
+      ],
+      "createdAt": "2024-02-15",
+      "password": "password123",
+      "passwordUpdatedAt": "2026-08-20 01:10 PM"
+    }
+  ],
+  "admissions": [],
+  "attendance": [],
+  "teacherAttendance": [],
+  "examinations": [],
+  "examSchedules": [],
+  "examMarks": [],
+  "studentProgress": [],
+  "feeStructures": [],
+  "feeVouchers": [],
+  "periods": [
+    {
+      "id": "prd-1",
+      "periodNumber": 1,
+      "name": "1st Period",
+      "startTime": "08:00 AM",
+      "endTime": "08:40 AM",
+      "type": "Lecture"
+    },
+    {
+      "id": "prd-2",
+      "periodNumber": 2,
+      "name": "2nd Period",
+      "startTime": "08:40 AM",
+      "endTime": "09:20 AM",
+      "type": "Lecture"
+    },
+    {
+      "id": "prd-3",
+      "periodNumber": 3,
+      "name": "3rd Period",
+      "startTime": "09:20 AM",
+      "endTime": "10:00 AM",
+      "type": "Lecture"
+    },
+    {
+      "id": "prd-break",
+      "periodNumber": 0,
+      "name": "Break / Recess",
+      "startTime": "10:00 AM",
+      "endTime": "10:20 AM",
+      "type": "Break"
+    },
+    {
+      "id": "prd-4",
+      "periodNumber": 4,
+      "name": "4th Period",
+      "startTime": "10:20 AM",
+      "endTime": "11:00 AM",
+      "type": "Lecture"
+    },
+    {
+      "id": "prd-5",
+      "periodNumber": 5,
+      "name": "5th Period",
+      "startTime": "11:00 AM",
+      "endTime": "11:40 AM",
+      "type": "Lecture"
+    },
+    {
+      "id": "prd-6",
+      "periodNumber": 6,
+      "name": "6th Period",
+      "startTime": "11:40 AM",
+      "endTime": "12:20 PM",
+      "type": "Lecture"
+    },
+    {
+      "id": "prd-7",
+      "periodNumber": 7,
+      "name": "7th Period",
+      "startTime": "12:20 PM",
+      "endTime": "01:00 PM",
+      "type": "Lecture"
+    }
+  ],
+  "timetables": [],
+  "announcements": [],
+  "notifications": [],
+  "auditLogs": [
+    {
+      "userId": "usr-01",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "PRINCIPAL_SIGNATURE_REMOVED",
+      "module": "ID Cards",
+      "category": "admin",
+      "recordId": "sch-01",
+      "description": "Removed principal signature for Supreme Public School",
+      "ipAddress": "127.0.0.1",
+      "severity": "info",
+      "status": "success",
+      "id": "log-1797768670565-80kz",
+      "timestamp": "2026-12-20T12:11:10.565Z"
+    },
+    {
+      "userId": "usr-01",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "PRINCIPAL_SIGNATURE_UPDATED",
+      "module": "ID Cards",
+      "category": "admin",
+      "recordId": "sch-01",
+      "description": "Updated principal signature for Supreme Public School",
+      "ipAddress": "127.0.0.1",
+      "severity": "info",
+      "status": "success",
+      "id": "log-1797768670189-0a19",
+      "timestamp": "2026-12-20T12:11:10.189Z"
+    },
+    {
+      "userId": "usr-01",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "USER_LOGIN",
+      "module": "Authentication",
+      "category": "admin",
+      "severity": "info",
+      "threatLevel": "LOW",
+      "description": "User Mirza Arif (Super Admin) logged in successfully as admin.",
+      "ipAddress": "127.0.0.1",
+      "id": "log-1797768670172-sd2u",
+      "timestamp": "2026-12-20T12:11:10.172Z"
+    },
+    {
+      "userId": "usr-02",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "ID_CARD_REISSUED",
+      "module": "ID Cards",
+      "category": "admin",
+      "recordId": "principal:sch-01",
+      "description": "Reissued ID card principal:sch-01 as version v2. Previous QR invalidated.",
+      "ipAddress": "127.0.0.1",
+      "severity": "info",
+      "status": "success",
+      "id": "log-1797761589375-f2nl",
+      "timestamp": "2026-12-20T10:13:09.375Z"
+    },
+    {
+      "userId": "usr-02",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "ID_CARD_REVOKED",
+      "module": "ID Cards",
+      "category": "admin",
+      "recordId": "principal:sch-01",
+      "description": "Revoked ID card principal:sch-01: Lost card test",
+      "ipAddress": "127.0.0.1",
+      "severity": "warning",
+      "status": "success",
+      "id": "log-1797761589366-v3ee",
+      "timestamp": "2026-12-20T10:13:09.366Z"
+    },
+    {
+      "userId": "usr-02",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "ID_CARD_REISSUED",
+      "module": "ID Cards",
+      "category": "admin",
+      "recordId": "principal:sch-01",
+      "description": "Reissued ID card principal:sch-01 as version v2. Previous QR invalidated.",
+      "ipAddress": "127.0.0.1",
+      "severity": "info",
+      "status": "success",
+      "id": "log-1797761522038-aakh",
+      "timestamp": "2026-12-20T10:12:02.038Z"
+    },
+    {
+      "userId": "usr-02",
+      "userName": "Mirza Arif (Super Admin)",
+      "userRole": "admin",
+      "action": "ID_CARD_REVOKED",
+      "module": "ID Cards",
+      "category": "admin",
+      "recordId": "principal:sch-01",
+      "description": "Revoked ID card principal:sch-01: Lost card test",
+      "ipAddress": "127.0.0.1",
+      "severity": "warning",
+      "status": "success",
+      "id": "log-1797761522028-twu0",
+      "timestamp": "2026-12-20T10:12:02.028Z"
+    }
+  ],
+  "documents": []
+}

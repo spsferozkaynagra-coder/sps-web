@@ -1,0 +1,385 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // Global Default-Deny Safety Net (Zero-Trust Baseline)
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // Auth & Role Helpers (Custom Claims OR /users/{uid} OR /admins/{uid})
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string
+        && id.size() > 0
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidSigToken(sig) {
+      return sig is string && sig.matches('^[a-f0-9]{32}$');
+    }
+
+    function userDocPath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasUserDoc() {
+      return isSignedIn() && exists(userDocPath());
+    }
+
+    function userData() {
+      return get(userDocPath()).data;
+    }
+
+    function isActiveUser() {
+      return isSignedIn() && (
+        ('role' in request.auth.token && request.auth.token.role != null) ||
+        (hasUserDoc() && userData().status == 'active') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function roleOf() {
+      return ('role' in request.auth.token && request.auth.token.role != null)
+        ? request.auth.token.role
+        : ((hasUserDoc() && userData().status == 'active') ? userData().role : '');
+    }
+
+    function isBootstrappedAdmin() {
+      return isSignedIn()
+        && ('email_verified' in request.auth.token && request.auth.token.email_verified == true)
+        && ('email' in request.auth.token && request.auth.token.email == 'sps.ferozkaynagra@gmail.com');
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isSignedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)))
+        || (isActiveUser() && roleOf() == 'admin');
+    }
+
+    function isPrincipal() {
+      return isActiveUser() && roleOf() == 'principal';
+    }
+
+    function isTeacher() {
+      return isActiveUser() && roleOf() == 'teacher';
+    }
+
+    function isStaff() {
+      return isActiveUser() && roleOf() == 'staff';
+    }
+
+    function isStudent() {
+      return isActiveUser() && roleOf() == 'student';
+    }
+
+    function isPrincipalOrAdmin() {
+      return isAdmin() || isPrincipal();
+    }
+
+    function isStaffOrAbove() {
+      return isAdmin() || isPrincipal() || isStaff() || isTeacher();
+    }
+
+    function isTeacherOrAbove() {
+      return isAdmin() || isPrincipal() || isTeacher();
+    }
+
+    function isOwnLinkedStudent(studentId) {
+      return isStudent() && hasUserDoc() && userData().linkedEntityId == studentId;
+    }
+
+    function noPasswordField(data) {
+      return !('password' in data);
+    }
+
+    // =========================================================================
+    // Connectivity & Admin Registry
+    // =========================================================================
+    match /test/{docId} {
+      allow get: if isSignedIn() && isValidId(docId);
+      allow list, write: if false;
+    }
+
+    match /admins/{adminId} {
+      allow get, list: if isAdmin();
+      allow create, update: if isValidId(adminId) && isAdmin() && request.resource.data.uid == adminId;
+      allow delete: if isValidId(adminId) && isBootstrappedAdmin();
+    }
+
+    // =========================================================================
+    // Public Institutional Data (Read-Only for Website; Write Admin Only)
+    // =========================================================================
+    match /school_profile/{docId} {
+      allow get, list: if true;
+      allow create, update, delete: if isValidId(docId) && isAdmin();
+    }
+
+    match /schools/{schoolId} {
+      allow get, list: if true;
+      allow create, update, delete: if isValidId(schoolId) && isAdmin();
+    }
+
+    match /academic_sessions/{sessionId} {
+      allow get, list: if true;
+      allow create, update: if isValidId(sessionId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(sessionId) && isAdmin();
+    }
+
+    match /announcements/{announcementId} {
+      allow get, list: if true;
+      allow create, update: if isValidId(announcementId) && isStaffOrAbove();
+      allow delete: if isValidId(announcementId) && isPrincipalOrAdmin();
+    }
+
+    // Zero-PII Public QR ID Card Verification (exact 128-bit token GET only; never list)
+    match /public_card_verifications/{sig} {
+      allow get: if isValidSigToken(sig);
+      allow list: if isPrincipalOrAdmin() || isStaff();
+      allow create, update, delete: if isValidSigToken(sig) && isAdmin();
+    }
+
+    // =========================================================================
+    // Users & RBAC (No password field allowed; non-admins cannot self-escalate)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isPrincipalOrAdmin() || (isSignedIn() && request.auth.uid == userId));
+      allow list: if isPrincipalOrAdmin();
+      allow create: if isValidId(userId) && isAdmin() && noPasswordField(request.resource.data);
+      allow update: if isValidId(userId) && noPasswordField(request.resource.data) && (
+        isAdmin() ||
+        (isSignedIn() && request.auth.uid == userId &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'phone', 'avatar', 'passwordUpdatedAt', 'updatedAt']))
+      );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // =========================================================================
+    // Academics & Structure
+    // =========================================================================
+    match /classes/{classId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(classId) && isPrincipalOrAdmin();
+    }
+
+    match /sections/{sectionId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(sectionId) && isPrincipalOrAdmin();
+    }
+
+    match /subjects/{subjectId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(subjectId) && isPrincipalOrAdmin();
+    }
+
+    match /periods/{periodId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(periodId) && isPrincipalOrAdmin();
+    }
+
+    match /timetables/{timetableId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(timetableId) && isPrincipalOrAdmin();
+    }
+
+    match /timetable_slots/{slotId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(slotId) && isPrincipalOrAdmin();
+    }
+
+    // =========================================================================
+    // LMS: Daily Diary / Homework & Teacher Lectures
+    // =========================================================================
+    match /daily_diary/{entryId} {
+      allow get, list: if isStaffOrAbove() || (
+        isStudent() && hasUserDoc() && (
+          ('classId' in userData() && userData().classId == resource.data.classId) ||
+          (exists(/databases/$(database)/documents/students/$(userData().linkedEntityId)) &&
+            get(/databases/$(database)/documents/students/$(userData().linkedEntityId)).data.classId == resource.data.classId)
+        )
+      );
+      allow create, update: if isValidId(entryId) && isTeacherOrAbove();
+      allow delete: if isValidId(entryId) && isTeacherOrAbove();
+    }
+
+    match /teacher_lectures/{lectureId} {
+      allow get, list: if isTeacherOrAbove();
+      allow create, update: if isValidId(lectureId) && isTeacherOrAbove();
+      allow delete: if isValidId(lectureId) && isTeacherOrAbove();
+    }
+
+    match /student_progress/{entryId} {
+      allow get, list: if isTeacherOrAbove() || isOwnLinkedStudent(resource.data.studentId);
+      allow create, update: if isValidId(entryId) && isTeacherOrAbove();
+      allow delete: if isValidId(entryId) && isPrincipalOrAdmin();
+    }
+
+    // =========================================================================
+    // People: Students, Teachers, Staff, Admissions
+    // =========================================================================
+    match /students/{studentId} {
+      allow get: if isStaffOrAbove() || isOwnLinkedStudent(studentId);
+      allow list: if isStaffOrAbove();
+      allow create, update: if isValidId(studentId) && noPasswordField(request.resource.data) && isStaffOrAbove();
+      allow delete: if isValidId(studentId) && isPrincipalOrAdmin();
+    }
+
+    match /teachers/{teacherId} {
+      allow get, list: if isActiveUser();
+      allow create, update: if isValidId(teacherId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(teacherId) && isAdmin();
+    }
+
+    match /staff/{staffId} {
+      allow get, list: if isPrincipalOrAdmin() || isStaff();
+      allow create, update: if isValidId(staffId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(staffId) && isAdmin();
+    }
+
+    match /admissions/{admissionId} {
+      allow get, list: if isPrincipalOrAdmin() || isStaff();
+      // Allow public online admission inquiry submission strictly in 'pending' status
+      allow create: if isValidId(admissionId)
+        && noPasswordField(request.resource.data)
+        && (
+          isPrincipalOrAdmin() || isStaff() ||
+          (request.resource.data.status == 'pending' && request.resource.data.studentName is string && request.resource.data.studentName.size() > 1)
+        );
+      allow update: if isValidId(admissionId) && (isPrincipalOrAdmin() || isStaff());
+      allow delete: if isValidId(admissionId) && isAdmin();
+    }
+
+    // =========================================================================
+    // Attendance
+    // =========================================================================
+    match /attendance/{attendanceId} {
+      allow get, list: if isStaffOrAbove() || isOwnLinkedStudent(resource.data.studentId);
+      allow create, update: if isValidId(attendanceId) && isTeacherOrAbove();
+      allow delete: if isValidId(attendanceId) && isPrincipalOrAdmin();
+    }
+
+    match /teacher_attendance/{recordId} {
+      allow get, list: if isStaffOrAbove();
+      allow create, update: if isValidId(recordId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(recordId) && isAdmin();
+    }
+
+    // =========================================================================
+    // Examinations & Marks
+    // =========================================================================
+    match /examinations/{examId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(examId) && isPrincipalOrAdmin();
+    }
+
+    match /exam_schedules/{scheduleId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(scheduleId) && isTeacherOrAbove();
+    }
+
+    match /exam_marks/{markId} {
+      allow get, list: if isTeacherOrAbove() || isOwnLinkedStudent(resource.data.studentId);
+      allow create, update: if isValidId(markId) && isTeacherOrAbove();
+      allow delete: if isValidId(markId) && isPrincipalOrAdmin();
+    }
+
+    // =========================================================================
+    // Finance
+    // =========================================================================
+    match /fee_structures/{structureId} {
+      allow get, list: if isActiveUser();
+      allow create, update, delete: if isValidId(structureId) && isPrincipalOrAdmin();
+    }
+
+    match /fee_vouchers/{voucherId} {
+      allow get, list: if isPrincipalOrAdmin() || isStaff() || isOwnLinkedStudent(resource.data.studentId);
+      allow create, update: if isValidId(voucherId) && (isPrincipalOrAdmin() || isStaff());
+      allow delete: if isValidId(voucherId) && isAdmin();
+    }
+
+    // =========================================================================
+    // Documents, Notifications, Audit Logs & ID Card Registry
+    // =========================================================================
+    match /documents/{docId} {
+      allow get, list: if isActiveUser();
+      allow create, update: if isValidId(docId) && isStaffOrAbove();
+      allow delete: if isValidId(docId) && isPrincipalOrAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow get, list: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isValidId(notificationId) && isStaffOrAbove();
+      allow update: if isValidId(notificationId) && (
+        isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['isRead', 'updatedAt']))
+      );
+      allow delete: if isValidId(notificationId) && isAdmin();
+    }
+
+    // Append-only Security Audit Logs
+    match /audit_logs/{logId} {
+      allow get, list: if isPrincipalOrAdmin();
+      allow create: if isValidId(logId) && isSignedIn();
+      allow update, delete: if false;
+    }
+
+    // ID Card Security Registry (Admin writes; Staff/Principal read for gate checks)
+    match /id_card_registry/{entryId} {
+      allow get, list: if isPrincipalOrAdmin() || isStaff();
+      allow create, update, delete: if isValidId(entryId) && isAdmin();
+    }
+
+    // Append-only Gate Scan Log
+    match /id_card_scans/{scanId} {
+      allow get, list: if isPrincipalOrAdmin() || isStaff();
+      allow create: if isValidId(scanId) && (isPrincipalOrAdmin() || isStaff());
+      allow update, delete: if false;
+    }
+
+    // Google Drive Indexed PDFs & Files (Desktop Admin Engine writes; teachers index daily_diary)
+    match /drive_documents/{docId} {
+      allow get, list: if isStaffOrAbove() || (isStudent() && resource.data.visibility == 'student' && isOwnLinkedStudent(resource.data.studentId));
+      allow create: if isValidId(docId) && (isPrincipalOrAdmin() || (isTeacherOrAbove() && request.resource.data.category == 'daily_diary'));
+      allow update: if isValidId(docId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // Append-only SMTP Email Dispatch Logs (Admin/Principal read & create)
+    match /email_logs/{logId} {
+      allow get, list: if isPrincipalOrAdmin();
+      allow create: if isValidId(logId) && isPrincipalOrAdmin();
+      allow update, delete: if false;
+    }
+
+    // Precomputed Daily & Monthly Attendance Summary Rollups (low-read optimization)
+    match /attendance_summaries/{summaryId} {
+      allow get, list: if isStaffOrAbove();
+      allow create, update: if isValidId(summaryId) && isTeacherOrAbove();
+      allow delete: if isValidId(summaryId) && isPrincipalOrAdmin();
+    }
+
+    // Shared Web/Mobile -> Desktop Engine Google Drive Upload Bridge
+    match /pending_drive_jobs/{jobId} {
+      allow get, list: if isPrincipalOrAdmin() || isTeacherOrAbove();
+      allow create: if isValidId(jobId) && isTeacherOrAbove();
+      allow update: if isValidId(jobId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+
+    // System Scheduler Watermarks (lastReportDate, lastBackupDate for cross-day catch-up)
+    match /system_jobs/{jobId} {
+      allow get, list: if isPrincipalOrAdmin();
+      allow create, update: if isValidId(jobId) && isPrincipalOrAdmin();
+      allow delete: if isValidId(jobId) && isAdmin();
+    }
+  }
+}

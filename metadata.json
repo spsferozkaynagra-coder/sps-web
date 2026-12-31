@@ -1,0 +1,8 @@
+{
+  "name": "Supreme Public School -- Inspiring Minds. Shaping Futures.",
+"description": "Official digital platform of Supreme Public School, Freoz Kay Nagra, Tehsil Pasrur, District Sialkot. Combining a modern school website with an advanced ERP & Management System, the platform streamlines admissions, academics, attendance, examinations, fee management, and communication for students, parents, teachers, and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

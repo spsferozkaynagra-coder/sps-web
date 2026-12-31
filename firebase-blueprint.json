@@ -1,0 +1,637 @@
+{
+  "entities": {
+    "adminRecord": {
+      "title": "Admin Record",
+      "description": "Authorized Firestore administrator UID registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 150 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["uid", "email"]
+    },
+    "schools": {
+      "title": "School Institution",
+      "description": "Registered educational institution profile and contact details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 200 },
+        "logo": { "type": "string", "maxLength": 1000 },
+        "regNumber": { "type": "string", "maxLength": 100 },
+        "address": { "type": "string", "maxLength": 500 },
+        "contactNumber": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "website": { "type": "string", "maxLength": 300 },
+        "principalName": { "type": "string", "maxLength": 150 },
+        "principalPhoto": { "type": "string", "maxLength": 1000 },
+        "principalImage": { "type": "string", "maxLength": 1000 },
+        "principalSignature": { "type": "string", "maxLength": 1000 },
+        "currentAcademicSessionId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "timing": { "type": "string", "maxLength": 150 },
+        "workingDays": { "type": "string", "maxLength": 150 },
+        "themeColor": { "type": "string", "maxLength": 40 },
+        "motto": { "type": "string", "maxLength": 300 },
+        "code": { "type": "string", "maxLength": 64 },
+        "phone": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "name"]
+    },
+    "academicSessions": {
+      "title": "Academic Session",
+      "description": "Academic year cycles.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "isCurrent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["active", "archived", "upcoming"] }
+      },
+      "required": ["id", "schoolId", "name"]
+    },
+    "users": {
+      "title": "User Account",
+      "description": "RBAC user profiles (passwords are strictly excluded from Firestore).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 150 },
+        "role": { "type": "string", "enum": ["admin", "principal", "teacher", "student", "staff"] },
+        "avatar": { "type": "string", "maxLength": 1000 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["active", "inactive", "suspended"] },
+        "permissions": { "type": "array" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "passwordUpdatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "username", "name", "role", "status"]
+    },
+    "classes": {
+      "title": "Academic Class",
+      "description": "Grade levels from Playgroup to Grade 10 Matric.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 120 },
+        "gradeLevel": { "type": "number" },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "classTeacherId": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["id", "name"]
+    },
+    "sections": {
+      "title": "Class Section",
+      "description": "Class divisions such as Section A, Section B.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "maxCapacity": { "type": "number" },
+        "roomNumber": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "classId", "name"]
+    },
+    "subjects": {
+      "title": "Curriculum Subject",
+      "description": "Subject definitions with total and passing marks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "maxLength": 128 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 150 },
+        "code": { "type": "string", "maxLength": 50 },
+        "totalMarks": { "type": "number" },
+        "passingMarks": { "type": "number" },
+        "defaultTeacherId": { "type": "string", "maxLength": 128 },
+        "assignedTeacherIds": { "type": "array" },
+        "type": { "type": "string", "enum": ["core", "elective"] },
+        "bookNote": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "classId", "name"]
+    },
+    "teachers": {
+      "title": "Teaching Faculty",
+      "description": "Faculty profile with qualifications and assigned classes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherCode": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "department": { "type": "string", "maxLength": 120 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "employmentStatus": { "type": "string", "enum": ["active", "leave", "inactive"] },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "fullName"]
+    },
+    "staff": {
+      "title": "Support Staff",
+      "description": "Administrative, accounts, and operational staff.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffCode": { "type": "string", "maxLength": 64 },
+        "fullName": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 50 },
+        "department": { "type": "string", "maxLength": 120 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "employmentStatus": { "type": "string", "enum": ["active", "leave", "inactive"] },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "fullName"]
+    },
+    "students": {
+      "title": "Student",
+      "description": "Enrolled student master record (portalCredentials passwords stripped before sync).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentCode": { "type": "string", "maxLength": 64 },
+        "registrationNumber": { "type": "string", "maxLength": 64 },
+        "firstName": { "type": "string", "maxLength": 100 },
+        "lastName": { "type": "string", "maxLength": 100 },
+        "fullName": { "type": "string", "maxLength": 200 },
+        "fatherName": { "type": "string", "maxLength": 150 },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "rollNumber": { "type": "string", "maxLength": 64 },
+        "contactNumber": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "enum": ["active", "graduated", "transferred", "withdrawn", "suspended"] },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "classId"]
+    },
+    "admissions": {
+      "title": "Admission Application",
+      "description": "Online and walk-in admission inquiries and review records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "applicationNumber": { "type": "string", "maxLength": 64 },
+        "studentName": { "type": "string", "maxLength": 150 },
+        "fatherName": { "type": "string", "maxLength": 150 },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "appliedClassId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "under_review", "approved", "rejected", "completed"] },
+        "phone": { "type": "string", "maxLength": 50 },
+        "email": { "type": "string", "maxLength": 200 },
+        "applicationDate": { "type": "string", "maxLength": 40 },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "studentName", "status"]
+    },
+    "attendance": {
+      "title": "Student Attendance",
+      "description": "Daily student presence, late arrival, and absence records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 40 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "leave"] },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "markedByUserId": { "type": "string", "maxLength": 128 },
+        "markedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "studentId", "date", "status"]
+    },
+    "teacherAttendance": {
+      "title": "Faculty Attendance",
+      "description": "Daily teaching staff attendance records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 40 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["present", "absent", "late", "leave"] },
+        "checkInTime": { "type": "string", "maxLength": 40 },
+        "checkOutTime": { "type": "string", "maxLength": 40 },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "markedByUserId": { "type": "string", "maxLength": 128 },
+        "markedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "teacherId", "date", "status"]
+    },
+    "examinations": {
+      "title": "Examination Term",
+      "description": "Mid-Term, Final Term, and Monthly Class Tests.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 200 },
+        "type": { "type": "string", "maxLength": 80 },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "classIds": { "type": "array" },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["scheduled", "ongoing", "completed", "published"] },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name"]
+    },
+    "examSchedules": {
+      "title": "Exam Subject Schedule",
+      "description": "Date sheets and room allocations per examination.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "startTime": { "type": "string", "maxLength": 40 },
+        "endTime": { "type": "string", "maxLength": 40 },
+        "totalMarks": { "type": "number" },
+        "passingMarks": { "type": "number" },
+        "roomNumber": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "examId", "classId", "subjectId"]
+    },
+    "examMarks": {
+      "title": "Student Exam Mark",
+      "description": "Subject scores and pass/fail evaluations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "examId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "totalMarks": { "type": "number" },
+        "obtainedMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 16 },
+        "passStatus": { "type": "string", "enum": ["pass", "fail"] },
+        "remarks": { "type": "string", "maxLength": 500 },
+        "uploadedByTeacherId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "examId", "studentId", "subjectId"]
+    },
+    "feeStructures": {
+      "title": "Fee Structure",
+      "description": "Monthly tuition and fund breakdown per grade level.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 150 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "breakdown": { "type": "object" },
+        "totalMonthlyAmount": { "type": "number" },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "classId"]
+    },
+    "feeVouchers": {
+      "title": "Fee Voucher",
+      "description": "3-copy bank challan voucher with payment history.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "voucherNumber": { "type": "string", "maxLength": 80 },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 150 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "rollNumber": { "type": "string", "maxLength": 64 },
+        "billingMonth": { "type": "string", "maxLength": 64 },
+        "issueDate": { "type": "string", "maxLength": 40 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "breakdown": { "type": "object" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["paid", "partial", "due", "overdue"] },
+        "payments": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 500 },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "studentId", "status"]
+    },
+    "periods": {
+      "title": "School Period Timing",
+      "description": "Daily bell schedule and lecture/break timings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "periodNumber": { "type": "number" },
+        "name": { "type": "string", "maxLength": 100 },
+        "startTime": { "type": "string", "maxLength": 40 },
+        "endTime": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "enum": ["Lecture", "Break", "Assembly", "Library", "Sports", "Lab"] }
+      },
+      "required": ["id", "name", "periodNumber"]
+    },
+    "timetables": {
+      "title": "Timetable Routine",
+      "description": "Weekly period slots and teacher schedules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicSessionId": { "type": "string", "maxLength": 128 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "sectionId": { "type": "string", "maxLength": 128 },
+        "day": { "type": "string", "maxLength": 32 },
+        "dayOfWeek": { "type": "string", "maxLength": 32 },
+        "periodNumber": { "type": "number" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "roomNumber": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "classId"]
+    },
+    "announcements": {
+      "title": "Announcement",
+      "description": "Institutional notices, holidays, and circulars.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "priority": { "type": "string", "enum": ["urgent", "high", "normal"] },
+        "targetAudience": { "type": "string", "enum": ["all", "students", "teachers", "staff", "specific_class"] },
+        "targetClassId": { "type": "string", "maxLength": 128 },
+        "targetSectionId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 150 },
+        "authorRole": { "type": "string", "maxLength": 50 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "schoolId": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title"]
+    },
+    "auditLogs": {
+      "title": "Security Audit Log",
+      "description": "Append-only security log of user actions and events.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 150 },
+        "userRole": { "type": "string", "maxLength": 64 },
+        "action": { "type": "string", "maxLength": 200 },
+        "module": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "ipAddress": { "type": "string", "maxLength": 100 },
+        "timestamp": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "action", "timestamp"]
+    },
+    "documents": {
+      "title": "Repository Document",
+      "description": "Document metadata and role visibility settings.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "enum": ["student", "teacher", "admission", "institutional", "policy"] },
+        "linkedEntityId": { "type": "string", "maxLength": 128 },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "fileType": { "type": "string", "maxLength": 100 },
+        "fileSize": { "type": "string", "maxLength": 64 },
+        "uploadedBy": { "type": "string", "maxLength": 150 },
+        "uploadedAt": { "type": "string", "maxLength": 64 },
+        "accessRoles": { "type": "array" }
+      },
+      "required": ["id", "title", "category"]
+    },
+    "notifications": {
+      "title": "Notification",
+      "description": "User-scoped alerts and module notifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["fee", "exam", "attendance", "announcement", "admission", "system"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "linkModule": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "userId", "title"]
+    },
+    "idCardRegistry": {
+      "title": "ID Card Security Registry",
+      "description": "Cloud-synced card issue versions and lost/revoked card statuses (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cardKey": { "type": "string", "maxLength": 150 },
+        "cardVersion": { "type": "number" },
+        "isRevoked": { "type": "boolean" },
+        "revokedReason": { "type": "string", "maxLength": 300 },
+        "revokedAt": { "type": "string", "maxLength": 64 },
+        "revokedBy": { "type": "string", "maxLength": 150 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "cardKey", "cardVersion", "isRevoked"]
+    },
+    "idCardScans": {
+      "title": "ID Card QR Scan Log",
+      "description": "Append-only gate verification scan log (zero PII).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cardKey": { "type": "string", "maxLength": 150 },
+        "cardCode": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "maxLength": 150 },
+        "roleLabel": { "type": "string", "maxLength": 120 },
+        "version": { "type": "number" },
+        "outcome": { "type": "string", "enum": ["VERIFIED", "REVOKED", "SUPERSEDED", "INACTIVE", "INVALID"] },
+        "scannedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "cardKey", "outcome", "scannedAt"]
+    },
+    "publicCardVerifications": {
+      "title": "Public QR Card Verification Token",
+      "description": "Zero-PII, non-enumerable card verification record keyed by 32-hex HMAC-SHA256 signature. Read by exact signature only (list denied for non-admins).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 32, "pattern": "^[a-f0-9]{32}$" },
+        "cardKey": { "type": "string", "maxLength": 150 },
+        "cardType": { "type": "string", "enum": ["student", "teacher", "staff", "principal"] },
+        "cardCode": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "maxLength": 150 },
+        "fatherName": { "type": "string", "maxLength": 150 },
+        "photo": { "type": "string", "maxLength": 1000 },
+        "roleLabel": { "type": "string", "maxLength": 120 },
+        "batchName": { "type": "string", "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 100 },
+        "sectionName": { "type": "string", "maxLength": 80 },
+        "rollNumber": { "type": "string", "maxLength": 64 },
+        "department": { "type": "string", "maxLength": 120 },
+        "designation": { "type": "string", "maxLength": 120 },
+        "schoolName": { "type": "string", "maxLength": 200 },
+        "schoolLogo": { "type": "string", "maxLength": 1000 },
+        "schoolWebsite": { "type": "string", "maxLength": 200 },
+        "schoolContact": { "type": "string", "maxLength": 64 },
+        "cardVersion": { "type": "number" },
+        "currentVersion": { "type": "number" },
+        "status": { "type": "string", "maxLength": 40 },
+        "isActive": { "type": "boolean" },
+        "isRevoked": { "type": "boolean" },
+        "isSuperseded": { "type": "boolean" },
+        "revokedReason": { "type": "string", "maxLength": 300 },
+        "revokedAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "cardKey", "cardType", "fullName", "cardVersion", "currentVersion", "isActive", "isRevoked", "isSuperseded"]
+    },
+    "connectivityPing": {
+      "title": "Connectivity Diagnostic",
+      "description": "Read-only startup connection check sentinel.",
+      "type": "object",
+      "properties": {
+        "ok": { "type": "boolean" },
+        "checkedAt": { "type": "string", "maxLength": 64 }
+      }
+    }
+  },
+  "firestore": {
+    "/test/{docId}": {
+      "schema": "connectivityPing",
+      "description": "Read-only connection validation document"
+    },
+    "/admins/{adminId}": {
+      "schema": "adminRecord",
+      "description": "Verified administrator UID allowlist"
+    },
+    "/school_profile/{docId}": {
+      "schema": "schools",
+      "description": "Active school profile singleton"
+    },
+    "/schools/{schoolId}": {
+      "schema": "schools",
+      "description": "School institution profiles"
+    },
+    "/academic_sessions/{sessionId}": {
+      "schema": "academicSessions",
+      "description": "Academic sessions and terms"
+    },
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User accounts (no plaintext passwords stored)"
+    },
+    "/classes/{classId}": {
+      "schema": "classes",
+      "description": "Academic class levels"
+    },
+    "/sections/{sectionId}": {
+      "schema": "sections",
+      "description": "Class sections"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "subjects",
+      "description": "Curriculum subjects"
+    },
+    "/teachers/{teacherId}": {
+      "schema": "teachers",
+      "description": "Teaching faculty directory"
+    },
+    "/staff/{staffId}": {
+      "schema": "staff",
+      "description": "Administrative and support staff"
+    },
+    "/students/{studentId}": {
+      "schema": "students",
+      "description": "Student master records"
+    },
+    "/admissions/{admissionId}": {
+      "schema": "admissions",
+      "description": "Admissions pipeline and applications"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": "attendance",
+      "description": "Daily student attendance"
+    },
+    "/teacher_attendance/{recordId}": {
+      "schema": "teacherAttendance",
+      "description": "Daily faculty attendance"
+    },
+    "/examinations/{examId}": {
+      "schema": "examinations",
+      "description": "Examination terms"
+    },
+    "/exam_schedules/{scheduleId}": {
+      "schema": "examSchedules",
+      "description": "Examination date sheets and room schedules"
+    },
+    "/exam_marks/{markId}": {
+      "schema": "examMarks",
+      "description": "Student marks and subject evaluations"
+    },
+    "/fee_structures/{structureId}": {
+      "schema": "feeStructures",
+      "description": "Tuition fee structures"
+    },
+    "/fee_vouchers/{voucherId}": {
+      "schema": "feeVouchers",
+      "description": "Fee vouchers and payment receipts"
+    },
+    "/periods/{periodId}": {
+      "schema": "periods",
+      "description": "Daily school period timings"
+    },
+    "/timetables/{timetableId}": {
+      "schema": "timetables",
+      "description": "Weekly period routines"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "announcements",
+      "description": "School circulars and announcements"
+    },
+    "/audit_logs/{logId}": {
+      "schema": "auditLogs",
+      "description": "Immutable append-only security audit trail"
+    },
+    "/documents/{docId}": {
+      "schema": "documents",
+      "description": "Repository document metadata"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "notifications",
+      "description": "User-scoped notifications"
+    },
+    "/id_card_registry/{entryId}": {
+      "schema": "idCardRegistry",
+      "description": "Cloud-persisted ID card issue versions and lost/revoked status"
+    },
+    "/id_card_scans/{scanId}": {
+      "schema": "idCardScans",
+      "description": "Immutable append-only QR gate scan verification trail"
+    },
+    "/public_card_verifications/{sig}": {
+      "schema": "publicCardVerifications",
+      "description": "Zero-PII capability-token card verification snapshots for Vercel cold-start-proof QR scans (get by exact 32-hex HMAC sig only; list admin-only)"
+    }
+  }
+}

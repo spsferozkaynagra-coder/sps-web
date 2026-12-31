@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Supreme Public School — Inspiring Minds. Shaping Futures.</title>
+
+    <!-- Executive LMS Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="Supreme Public School — Inspiring Minds. Shaping Futures." />
+    <meta name="description" content="Official digital LMS & ERP platform of Supreme Public School, Freoz Kay Nagra, Tehsil Pasrur, District Sialkot, Punjab, Pakistan. Admissions open for Playgroup to Matriculation." />
+    <meta name="keywords" content="Supreme Public School, SPS Pasrur, Freoz Kay Nagra, Supreme Public School Sialkot, Best School in Pasrur, Admissions Sialkot, School ERP Pasrur, School LMS Pakistan" />
+    <meta name="author" content="Supreme Public School" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.supremepublicschool.online/" />
+
+    <!-- Geo-Targeting & Local SEO -->
+    <meta name="geo.region" content="PK-PB" />
+    <meta name="geo.placename" content="Pasrur, Sialkot, Punjab, Pakistan" />
+    <meta name="geo.position" content="32.2682;74.6675" />
+    <meta name="ICBM" content="32.2682, 74.6675" />
+
+    <!-- OpenGraph / Facebook / WhatsApp Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.supremepublicschool.online/" />
+    <meta property="og:site_name" content="Supreme Public School" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Supreme Public School — Inspiring Minds. Shaping Futures." />
+    <meta property="og:description" content="Official digital LMS & ERP platform of Supreme Public School, Freoz Kay Nagra, Tehsil Pasrur, District Sialkot. Admissions Open for Nursery to Matriculation." />
+    <meta property="og:image" content="https://www.supremepublicschool.online/logo.jpg" />
+    <meta property="og:image:alt" content="Supreme Public School Official Logo Crest" />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://www.supremepublicschool.online/" />
+    <meta name="twitter:title" content="Supreme Public School — Inspiring Minds. Shaping Futures." />
+    <meta name="twitter:description" content="Official digital LMS & ERP platform of Supreme Public School, Freoz Kay Nagra, Tehsil Pasrur, District Sialkot." />
+    <meta name="twitter:image" content="https://www.supremepublicschool.online/logo.jpg" />
+
+    <!-- Web App Manifest & Adaptive Theme Meta -->
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0b0f19" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" id="sps-dynamic-theme-color" content="#0b0f19" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="SPS LMS" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <link rel="apple-touch-icon" href="/logo.jpg" />
+
+    <!-- Zero-flash Light/Dark Theme Bootstrapper -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sps-theme');
+          var theme = saved === 'light' || saved === 'dark'
+            ? saved
+            : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.remove('light', 'dark');
+          document.documentElement.classList.add(theme);
+          var meta = document.getElementById('sps-dynamic-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#0b0f19');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Schema.org JSON-LD Structured Data: School Entity -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "School",
+      "name": "Supreme Public School",
+      "alternateName": ["SPS", "SPS Pasrur", "Supreme Public School Feroz Kay Nagra"],
+      "url": "https://www.supremepublicschool.online",
+      "logo": "https://www.supremepublicschool.online/logo.jpg",
+      "image": "https://www.supremepublicschool.online/logo.jpg",
+      "description": "Official educational institution of Supreme Public School, providing quality STEM education, character building, and digital management in Tehsil Pasrur, District Sialkot.",
+      "telephone": "+923471718129",
+      "email": "sps.ferozkaynagra@gmail.com",
+      "foundingDate": "2018",
+      "identifier": "SPS-REG-2018-7821",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Freoz Kay Nagra, Tehsil Pasrur",
+        "addressLocality": "District Sialkot",
+        "addressRegion": "Punjab",
+        "postalCode": "51480",
+        "addressCountry": "PK"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 32.2682,
+        "longitude": 74.6675
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "07:30",
+        "closes": "14:00"
+      },
+      "priceRange": "$$",
+      "sameAs": []
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD Structured Data: WebSite & SearchAction -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Supreme Public School",
+      "url": "https://www.supremepublicschool.online",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://www.supremepublicschool.online/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD Structured Data: FAQPage for Rich Search Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How can I apply for online admission at Supreme Public School?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can submit an online admission application directly through the official Supreme Public School portal by navigating to the Admissions section."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Supreme Public School located?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supreme Public School is located at Freoz Kay Nagra, Tehsil Pasrur, District Sialkot, Punjab, Pakistan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What levels of education are offered at SPS Pasrur?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supreme Public School offers comprehensive education from Playgroup & Nursery up to Matriculation (Class 10) Science and Computer streams."
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
