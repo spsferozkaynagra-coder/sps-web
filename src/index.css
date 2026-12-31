@@ -1,0 +1,607 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --sps-bg: #030712;
+  --sps-surface: #070e1e;
+  --sps-elevated: #0b162d;
+  --sps-border: rgba(59, 130, 246, 0.18);
+  --sps-text: #f8fafc;
+  --sps-text-muted: #94a3b8;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --sps-bg: #f4f6f9;
+  --sps-surface: #ffffff;
+  --sps-elevated: #eef2f6;
+  --sps-border: #e2e8f0;
+  --sps-text: #0f172a;
+  --sps-text-muted: #475569;
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--sps-bg);
+    color: var(--sps-text);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Custom slim scrollbars adapting to theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sps-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.35);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.6);
+  }
+}
+
+/* ========================================================= */
+/* RESPONSIVE MOBILE LMS HELPERS                             */
+/* ========================================================= */
+.table-responsive-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 640px) {
+  main table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  input, select, textarea {
+    font-size: 16px !important; /* prevents iOS zoom-in on focus */
+  }
+}
+
+@media (max-width: 1023px) {
+  main button:not(.compact-chip) {
+    min-height: 36px;
+  }
+}
+
+/* Focus accessibility rings & numeric alignment */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(59, 130, 246, 0.7);
+  outline-offset: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Loading skeleton shimmer */
+@keyframes sps-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.sps-skeleton {
+  background: linear-gradient(90deg, rgba(30, 58, 95, 0.22) 25%, rgba(59, 130, 246, 0.16) 50%, rgba(30, 58, 95, 0.22) 75%);
+  background-size: 200% 100%;
+  animation: sps-shimmer 1.4s ease-in-out infinite;
+  border-radius: 0.75rem;
+}
+html[data-theme="light"] .sps-skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+}
+
+/* Light mode polish for mobile bottom nav and command palette */
+html[data-theme="light"] nav[aria-label="Mobile quick navigation"] {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-top-color: #e2e8f0 !important;
+  box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08) !important;
+}
+html[data-theme="light"] div[aria-label="Quick navigation search"] > div {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Frosted glass panels (Theme-aware — Deep Dark Blue & Black) */
+.glass-panel {
+  background: rgba(7, 14, 30, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Deep Dark Blue & Obsidian Black Theme Harmonization */
+html:not([data-theme="light"]) .bg-slate-950,
+html:not([data-theme="light"]) .bg-slate-950\/95,
+html:not([data-theme="light"]) .bg-slate-950\/90,
+html:not([data-theme="light"]) .bg-slate-950\/80 {
+  background-color: #030712 !important;
+}
+html:not([data-theme="light"]) .bg-slate-900,
+html:not([data-theme="light"]) .bg-slate-900\/95,
+html:not([data-theme="light"]) .bg-slate-900\/90,
+html:not([data-theme="light"]) .bg-slate-900\/85,
+html:not([data-theme="light"]) .bg-slate-900\/80,
+html:not([data-theme="light"]) .bg-slate-900\/70 {
+  background-color: rgba(7, 14, 30, 0.92) !important;
+}
+html:not([data-theme="light"]) .bg-slate-800,
+html:not([data-theme="light"]) .bg-slate-800\/80,
+html:not([data-theme="light"]) .bg-slate-800\/60 {
+  background-color: #0b162d !important;
+}
+html:not([data-theme="light"]) .border-slate-800,
+html:not([data-theme="light"]) .border-slate-800\/80,
+html:not([data-theme="light"]) .border-white\/10 {
+  border-color: rgba(59, 130, 246, 0.16) !important;
+}
+
+html[data-theme="light"] .glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.06);
+}
+
+.glass-panel-interactive {
+  background: rgba(7, 14, 30, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.42);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-interactive:hover {
+  background: rgba(12, 24, 50, 0.92);
+  border-color: rgba(59, 130, 246, 0.42);
+  box-shadow: 0 12px 38px rgba(0, 10, 35, 0.6);
+}
+
+html[data-theme="light"] .glass-panel-interactive {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+html[data-theme="light"] .glass-panel-interactive:hover {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.09);
+}
+
+/* ========================================================= */
+/* EXECUTIVE LIGHT (WHITE) LMS THEME SYSTEM                  */
+/* Cleanly transforms all portal & public surfaces to crisp  */
+/* white SaaS aesthetics while preserving colored brand CTAs */
+/* ========================================================= */
+html[data-theme="light"] body,
+html[data-theme="light"] .bg-\[\#0b0f19\],
+html[data-theme="light"] .bg-\[\#030712\],
+html[data-theme="light"] .bg-\[\#040812\],
+html[data-theme="light"] .bg-\[\#060c19\],
+html[data-theme="light"] .bg-\[\#0D1117\],
+html[data-theme="light"] .bg-\[\#070a12\] {
+  background-color: #f4f6f9 !important;
+  background-image: none !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .bg-\[\#070d1b\],
+html[data-theme="light"] .bg-\[\#070e1e\] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .bg-slate-950,
+html[data-theme="light"] .bg-slate-950\/90,
+html[data-theme="light"] .bg-slate-950\/80,
+html[data-theme="light"] .bg-slate-950\/70,
+html[data-theme="light"] .bg-slate-950\/60,
+html[data-theme="light"] .bg-slate-950\/40 {
+  background-color: #f8fafc !important;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .bg-slate-900,
+html[data-theme="light"] .bg-slate-900\/95,
+html[data-theme="light"] .bg-slate-900\/90,
+html[data-theme="light"] .bg-slate-900\/85,
+html[data-theme="light"] .bg-slate-900\/80,
+html[data-theme="light"] .bg-slate-900\/70,
+html[data-theme="light"] .bg-slate-900\/60,
+html[data-theme="light"] .bg-slate-900\/50,
+html[data-theme="light"] .bg-slate-900\/40,
+html[data-theme="light"] .bg-\[\#0D1117\]\/90,
+html[data-theme="light"] .bg-\[\#0D1117\]\/95 {
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  color: #0f172a;
+}
+
+/* Crisp mobile & desktop table polish */
+table th {
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+html[data-theme="light"] table thead {
+  background-color: #f1f5f9 !important;
+}
+html[data-theme="light"] table tbody tr:hover {
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .bg-slate-800,
+html[data-theme="light"] .bg-slate-800\/80,
+html[data-theme="light"] .bg-slate-800\/60,
+html[data-theme="light"] .bg-slate-800\/50,
+html[data-theme="light"] .bg-slate-800\/40 {
+  background-color: #eef2f6 !important;
+  color: #0f172a;
+}
+
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/10 {
+  background-color: #f1f5f9 !important;
+}
+
+html[data-theme="light"] .hover\:bg-white\/5:hover,
+html[data-theme="light"] .hover\:bg-white\/10:hover,
+html[data-theme="light"] .hover\:bg-slate-900:hover,
+html[data-theme="light"] .hover\:bg-slate-900\/90:hover,
+html[data-theme="light"] .hover\:bg-slate-800:hover {
+  background-color: #e2e8f0 !important;
+}
+
+/* Light theme borders */
+html[data-theme="light"] .border-white\/5,
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15,
+html[data-theme="light"] .border-white\/20,
+html[data-theme="light"] .border-slate-800,
+html[data-theme="light"] .border-slate-800\/80,
+html[data-theme="light"] .border-slate-700,
+html[data-theme="light"] .border-slate-700\/80,
+html[data-theme="light"] .border-slate-700\/60,
+html[data-theme="light"] .border-slate-700\/50 {
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .divide-white\/5 > :not(:first-child),
+html[data-theme="light"] .divide-slate-800 > :not(:first-child) {
+  border-color: #e2e8f0 !important;
+}
+
+/* Light theme readable typography — keep white text strictly inside solid colored CTAs */
+html[data-theme="light"] .text-white:not(.bg-blue-600):not(.bg-emerald-600):not(.bg-rose-500):not(.bg-rose-600):not(.bg-indigo-600):not(.bg-amber-600):not([class*="from-blue-600"]):not([class*="from-emerald-600"]):not([class*="from-rose-"]):not([class*="bg-blue-600"] *):not([class*="bg-emerald-600"] *):not([class*="from-blue-600"] *):not([class*="from-emerald-600"] *):not([class*="from-indigo-600"] *):not(.bg-rose-500 *):not(.bg-slate-900.text-white) {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-slate-300 {
+  color: #334155 !important;
+}
+
+html[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+/* Boost soft pastel accents for strong WCAG contrast on white backgrounds */
+html[data-theme="light"] .text-emerald-300,
+html[data-theme="light"] .text-emerald-400,
+html[data-theme="light"] .text-emerald-200 {
+  color: #047857 !important;
+}
+html[data-theme="light"] .text-blue-300,
+html[data-theme="light"] .text-blue-400 {
+  color: #1d4ed8 !important;
+}
+html[data-theme="light"] .text-amber-200,
+html[data-theme="light"] .text-amber-300,
+html[data-theme="light"] .text-amber-400 {
+  color: #b45309 !important;
+}
+html[data-theme="light"] .text-rose-300,
+html[data-theme="light"] .text-rose-400 {
+  color: #be123c !important;
+}
+html[data-theme="light"] .text-indigo-300,
+html[data-theme="light"] .text-indigo-400 {
+  color: #4338ca !important;
+}
+html[data-theme="light"] .text-purple-300,
+html[data-theme="light"] .text-purple-400 {
+  color: #6d28d9 !important;
+}
+
+/* Clean soft shadows for cards & header in light mode */
+html[data-theme="light"] header,
+html[data-theme="light"] aside {
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.05);
+}
+
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  color: #0f172a;
+}
+
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Light top announcement strip on public website */
+html[data-theme="light"] .from-blue-900\/60 {
+  background: linear-gradient(90deg, #eff6ff 0%, #f8fafc 50%, #ecfdf5 100%) !important;
+}
+
+/* Ensure active nav pills keep crisp white text on light theme */
+html[data-theme="light"] .from-emerald-600.to-teal-600,
+html[data-theme="light"] .from-blue-600.to-blue-700,
+html[data-theme="light"] .from-blue-600.to-indigo-600,
+html[data-theme="light"] .bg-blue-600,
+html[data-theme="light"] .bg-emerald-600 {
+  color: #ffffff !important;
+}
+html[data-theme="light"] .from-emerald-600.to-teal-600 *,
+html[data-theme="light"] .from-blue-600.to-blue-700 *,
+html[data-theme="light"] .from-blue-600.to-indigo-600 *,
+html[data-theme="light"] .bg-blue-600 *,
+html[data-theme="light"] .bg-emerald-600 * {
+  color: #ffffff !important;
+}
+
+/* Soft executive cards lift in light mode */
+html[data-theme="light"] .rounded-2xl.border,
+html[data-theme="light"] .rounded-3xl.border {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.03);
+}
+
+/* ========================================================= */
+/* CENTRALIZED UNIVERSAL DOCUMENT PRINTING SYSTEM            */
+/* ========================================================= */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Universal Target Isolation: When data-printing="true" is set by printDocument utility */
+  body[data-printing="true"] * {
+    visibility: hidden !important;
+  }
+
+  body[data-printing="true"] .printable-ancestor {
+    visibility: visible !important;
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    max-width: none !important;
+    height: auto !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    transform: none !important;
+  }
+
+  body[data-printing="true"] .printable-active-target,
+  body[data-printing="true"] .printable-active-target *,
+  body[data-printing="true"] [data-printable-document="true"],
+  body[data-printing="true"] [data-printable-document="true"] *,
+  body[data-printing="true"] .printable-document,
+  body[data-printing="true"] .printable-document * {
+    visibility: visible !important;
+  }
+
+  body[data-printing="true"] .printable-active-target,
+  body[data-printing="true"] [data-printable-document="true"],
+  body[data-printing="true"] .printable-document {
+    display: block !important;
+    position: relative !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+
+  aside,
+  nav,
+  header:not(.printable-header),
+  button:not(.printable-button),
+  a.button,
+  .print\:hidden,
+  .no-print,
+  .modal-backdrop,
+  [role="tooltip"],
+  .toast {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .fixed.inset-0,
+  div[role="dialog"],
+  .modal-container {
+    position: static !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    max-height: none !important;
+    border: none !important;
+  }
+
+  img {
+    max-width: 100% !important;
+    display: inline-block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #student-credential-printable-slip,
+  #printable-teacher-a4-dossier,
+  #printable-date-sheet,
+  #printable-admit-card,
+  #printable-audit-dossier,
+  #staff-hiring-dossier-printable,
+  #printable-timetable-grid,
+  .printable-report,
+  #printable-yearly-result-card,
+  #printable-monthly-result-card,
+  #printable-weekly-result-card,
+  #staff-resignation-certificate-printable,
+  #school-leaving-certificate-printable,
+  #student-admission-form-printable,
+  #fee-voucher-printable,
+  .printable-copy-block,
+  .printable-document,
+  [id^="printable-"],
+  .print-container {
+    display: block !important;
+    visibility: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  .printable-active-target .bg-slate-900,
+  .printable-active-target .bg-slate-950,
+  .printable-active-target .bg-slate-800,
+  .printable-active-target .bg-slate-900\/60,
+  .printable-active-target .glass-panel,
+  .printable-document .bg-slate-900,
+  .printable-document .bg-slate-950,
+  .printable-document .bg-slate-800,
+  .printable-document .glass-panel {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .printable-active-target .text-white,
+  .printable-active-target .text-slate-200,
+  .printable-active-target .text-slate-300,
+  .printable-active-target .text-slate-400,
+  .printable-document .text-white,
+  .printable-document .text-slate-200,
+  .printable-document .text-slate-300,
+  .printable-document .text-slate-400 {
+    color: #000000 !important;
+  }
+
+  .print\:break-after-page,
+  .page-break-after {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  .print\:break-before-page,
+  .page-break-before {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .print\:avoid-break,
+  .page-break-inside-avoid {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #printable-id-cards-sheet,
+  #printable-id-cards-sheet * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #printable-id-cards-sheet .cr80-card {
+    border: 0.35mm solid #cbd5e1 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #printable-id-cards-sheet .cr80-card-portrait {
+    width: 54mm !important;
+    height: 85.6mm !important;
+  }
+
+  #printable-id-cards-sheet .cr80-card-landscape {
+    width: 85.6mm !important;
+    height: 54mm !important;
+  }
+}
